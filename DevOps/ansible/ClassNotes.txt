@@ -1,0 +1,112 @@
+	
+	
+#########################
+Day - 33 | 30th Nov. 2026
+#########################	
+	
+	- Configuration Management using Ansible :::
+	
+		- Why Ansible?
+		
+		- Ansible Architecture & Components 
+		
+		- Installation and Configurations of Ansible Architecture
+		
+		- Core concepts :
+		
+			- Ansible Adhoc Commands 
+			
+			- Ansible Playbooks 
+			
+			- Ansible Playbook Variables
+			
+			- Handlers 
+			
+			- Loops 
+			
+			- Conditional Executions 
+			
+			- Ansible Roles 
+			
+			- Ansible Galaxy 
+			
+
+			- Ansible Controller 
+			- Ansible Nodes 
+			- Modules 
+			- Inventory File
+				- Contains the details of the target servers 
+					- Host Name 
+					- User_Name 
+					- Credentials details 
+				- Here, the target servers can be maintained as groups 
+					Dev_servers
+						- Dev_Server1,2,3,4,5,........,100
+					Test_servers
+						- Test_Server1,2,3,4,5
+					
+					
+			- Ansible.config file 
+			
+			- using SSH Ansible Controller connect to Ansible Nodes.
+
+
+
+		- Core concepts :
+		
+		- Ansible Adhoc Commands :::
+			- Used to execute single module at a time
+			- This cannot be reused.
+			
+				Eg.: Install Git :
+				
+					- apt install git 
+				
+		
+		- Ansible Playbooks :::
+		
+			- Used to execute series of modules on the target server 
+			- Playbooks are written using *.yaml scripts 
+			- Playbooks should be reuse
+		
+			- 	Eg.: Install Nginx :
+			
+					- apt install nginx 
+					- Start nginx 
+					
+			- 	Eg.: Install MySQL Database :
+			
+					- Install Pre-requisites
+					- Install MySQL_Server 
+					- Start MySQL_Server
+					- Create Database 
+
+
+
+		- Installation and Configurations of Ansible Architecture ::::
+
+
+				- Ansible controller (VM) 	==> Install Ansible
+					- Ansible_Node1 (VM)
+					- Ansible_Node2 (VM)
+					
+					
+		- Prepare Inventory File 
+		
+		- Execute Adhoc Commands 
+		
+Next :::
+
+			- Ansible Playbooks 
+			
+			- Ansible Playbook Variables
+			
+			- Handlers 
+			
+			- Loops 
+			
+			- Conditional Executions 
+			
+			- Ansible Roles 
+			
+			- Ansible Galaxy 
