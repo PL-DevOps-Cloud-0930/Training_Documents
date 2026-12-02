@@ -110,3 +110,32 @@ Next :::
 			- Ansible Roles 
 			
 			- Ansible Galaxy 
+
+#########################
+Day - 35 | 2nd Dec. 2026
+#########################	
+
+
+			
+	- Ansible Roles  & Galaxy ::::
+	
+	
+		- variables, Handlers, tasks
+		
+		- playbook 
+		
+		
+	- Organise 
+	
+	- Reuse
+	
+	- Share 
+	
+	
+	
+	ansible-galaxy role install grzegorzfranus.apache_tomcat_app
+	
+	
+	copy Module --> *.war from AC to Target_Machine 
+	
+	CloudFormation ::
