@@ -1,0 +1,99 @@
+HELM Chart:::
+Helm is a pkg manager for kubernetes
+which help to automatically create manifest files for any kubernetes objects in the form of HELM Charts
+
+HELM Chart for prometheus
+
+Eg.: Kubernetes Dashboard installation using HELM
+
+Install HELM   https://helm.sh/docs/intro/install/
+
+https://github.com/helm/helm/releases/tag/v4.1.4
+
+
+https://get.helm.sh/helm-v3.18.3-linux-amd64.tar.gz
+
+	- Goto https://github.com/helm/helm/releases
+
+	- right click on Linux amd64 and copy link address.
+
+on kubernetes master node install Helm
+
+#Downlaod helm tar ball for linux
+
+
+wget https://get.helm.sh/helm-v3.14.0-linux-amd64.tar.gz
+
+
+
+#Extract tar ball
+
+tar -zxvf helm-v3.14.0-linux-amd64.tar.gz 
+
+#Move helm to usr/local/bin/helm
+sudo mv linux-amd64/helm /usr/local/bin/helm
+
+#run helm
+helm
+
+################################################################################################333333
+
+# Prometheus & Grafana on Kubernetes using Helm 
+
+helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
+helm search repo prometheus-community
+helm search repo prometheus-community/kube-prometheus-stack
+helm search repo prometheus-community/kube-prometheus-stack --versions
+helm install prometheus prometheus-community/kube-prometheus-stack --version 45.7.1 --namespace monitoring --create-namespace
+
+helm install prometheus prometheus-community/kube-prometheus-stack --namespace monitoring --create-namespace
+
+kubectl get pods -n monitoring
+kubectl get pods --all-namespace
+kubectl get svc
+kubectl get svc -n monitoring
+//kubectl port-forward svc/prometheus-operated -n monitoring 9090:9090
+//kubectl edit svc prometheus-operated
+kubectl get svc -n monitoring
+//kubectl edit svc prometheus-operated -n monitoring
+kubectl edit svc prometheus-kube-prometheus-prometheus -n monitoring
+#goto type: key && Change ClusterIP to NodePort & save the file
+#30000 - 32767 
+#Now check the service, it should show you, NortPort with Nodeport IP
+kubectl get svc -n monitoring
+kubectl edit svc prometheus-grafana -n monitoring						# 43.204.115.167:31842
+#goto type: key && Change ClusterIP to NodePort & save the file
+#30000 - 32767 
+#Now check the service, it should show you, NortPort with Nodeport IP
+kubectl get svc -n monitoring
+
+Take the public_ip address fo kubernetes master node. 
+Eg>: https://<k_master_public_ip_address:<NodePort>/
+
+Prometheus:
+15.252.70.120:31514
+
+Grafana:
+15.252.70.120:30514
+
+
+
+13.203.66.73:31683
+
+13.203.66.73:30427
+
+43.204.237.233:31792		# Prometheus Dashboard 
+
+43.204.237.233:31301		# Grafana Dashboard
+
+
+13.235.238.157:31126
+
+13.235.238.157:32710
+
+###########Grafana Dashboard :
+
+#User Name : admin
+#Password: prom-operator
+
+###########################################################################################################################
