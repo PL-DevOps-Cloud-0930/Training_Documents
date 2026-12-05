@@ -1,0 +1,126 @@
+#########################
+Day - 37 | 4th Dec. 2026
+#########################	
+	
+	Python Based based Applications :::
+	
+	- Fundamentals of Python Application Development
+	
+	- Automate Python Application Build & Deployments using Jenkins Pipelines 
+	
+	
+	
+	Develop Applications using Python 
+	
+		- Desktop Applications
+		
+		- Web/Mobile Applications
+		
+		
+	Development Perspective :
+	
+		--> Continuous Development 
+		
+				-> IDE -> Pycharm / VS Code 
+				
+				-> On VS Code -> Install Python Extension for VS Code 
+				
+				-> Install Package 		--> https://www.python.org/downloads/
+										--> Default Python Editor 
+										
+				
+					-> Desktop Applications 
+					
+					-> Web Application Framework - Flask / Django /Gunicorn / Streamlit
+					
+				-> Uses the Dedicated/Isolated Environments for its Build and Testing 
+				
+				-> Push the Changes to github 
+				
+				
+	
+	Deployment Perspective :
+	
+		- Jenkins CICD Pipelines :::
+		
+			
+		On Slave Node :
+		
+			sudo apt update
+			
+			sudo apt install -y python3 python3-pip python3-venv
+
+
+Jenkins Pipeline :::
+
+pipeline {
+    agent { label 'slave1' }
+
+    environment {
+        DOCKERHUB_CREDENTIALS = credentials('dockerloginid')
+        IMAGE_NAME = 'loksaieta/python-webapp'
+        IMAGE_TAG = "${BUILD_NUMBER}"
+    }
+
+    stages {
+        stage('SCM_Checkout') {
+            steps {
+                echo 'Perform SCM Check out'
+                git branch: 'main',
+                    url: 'https://github.com/PL-DevOps-Cloud-0930/python-webapp-project.git'
+            }
+        }
+
+        stage('Application Build') {
+            steps {
+                echo 'Perform Python Application Build'
+
+                sh '''
+                    python3 --version
+
+                    python3 -m venv .venv
+
+                    .venv/bin/python -m pip install -r requirements-dev.txt
+
+                    .venv/bin/python -m pip check
+
+                    .venv/bin/python -m compileall app.py
+
+                    .venv/bin/python -m pytest -v
+                '''
+            }
+        }
+
+        stage('Application Image Build') {
+            steps {
+                sh 'docker build -t "$IMAGE_NAME:$IMAGE_TAG" .'
+            }
+        }
+
+        stage('Login2DockerHub') {
+            steps {
+                sh '''
+                    printf '%s' "$DOCKERHUB_CREDENTIALS_PSW" | \
+                    docker login -u "$DOCKERHUB_CREDENTIALS_USR" --password-stdin
+                '''
+            }
+        }
+
+        stage('Publish_to_Docker_Registry') {
+            steps {
+                sh 'docker push "$IMAGE_NAME:$IMAGE_TAG"'
+            }
+        }
+		stage('Deploy to Kubernetes') {
+			steps {
+				sh '''
+					sed -i "s|__IMAGE__|$IMAGE_NAME:$IMAGE_TAG|g;
+							s|__VERSION__|$IMAGE_TAG|g" kubedeploy.yaml
+				'''				
+              script{
+				sshPublisher(publishers: [sshPublisherDesc(configName: 'PL_Kubernetes_Master', transfers: [sshTransfer(cleanRemote: false, excludes: '', execCommand: 'kubectl apply -f kubedeploy.yaml', execTimeout: 120000, flatten: false, makeEmptyDirs: false, noDefaultExcludes: false, patternSeparator: '[, ]+', remoteDirectory: '.', remoteDirectorySDF: false, removePrefix: '', sourceFiles: '*.yaml')], usePromotionTimestamp: false, useWorkspaceInPromotion: false, verbose: false)])
+			  }				
+			}
+		}
+    }
+}
