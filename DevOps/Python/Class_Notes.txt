@@ -28,7 +28,19 @@ Day - 37 | 4th Dec. 2026
 				-> Install Package 		--> https://www.python.org/downloads/
 										--> Default Python Editor 
 										
-				
+                    python3 --version
+
+                    python3 -m venv .venv
+
+                    .venv/bin/python -m pip install -r requirements-dev.txt
+
+                    .venv/bin/python -m pip check
+
+                    .venv/bin/python -m compileall app.py
+
+                    .venv/bin/python -m pytest -v
+
+
 					-> Desktop Applications 
 					
 					-> Web Application Framework - Flask / Django /Gunicorn / Streamlit
