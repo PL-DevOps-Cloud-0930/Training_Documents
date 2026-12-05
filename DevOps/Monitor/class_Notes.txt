@@ -1,0 +1,98 @@
+
+	
+#########################
+Day - 36 | 3rd Dec. 2026
+#########################			
+		
+
+	- Infra-Structure Monitoring using Prometheus & Grafana 
+	
+	
+		- Prometheus,Grafana,Dynatrace,Nagios,Splunk
+		
+		- DataDog,App-Dynamics
+	
+	- Purpose of Monitoring ???
+	
+		- For Business Continuity
+		
+		
+	--> AWS E_Commerce --> 
+	
+			==> Product -> Add cart -> Place Order --> Payment -> Ack
+			
+	- Continuous Monitoring ::::
+	
+		- Infra-Structure :
+			
+				--> Server --> 
+				
+				
+			Prometheus 	==> Monitoring Service 
+			
+			Grafana 	==> Visualization Service 
+			
+			Prometheus act as a Data Source to Grafana 
+			
+			Architecture of Monitoring Services 
+			
+			
+	- Production Support/Monitoring Team 
+	
+			- CPU Monitoring -> 80% Threshold Limit -> Send Email Notifications 
+			
+			- Memory Utilization -> 85% Threshold Limit -> Send Email Notifications 
+				
+						
+	
+		- Application Monitoring :
+		
+		
+		
+	- Working with Monitoring Services :
+	
+		- Setup Prometheus & Grafana to Monitor Kubernetes cluster, pods & resources 
+		
+		
+
+	- Kubernetes_Master	
+		- Kubernetes_WorkerNode1
+		- Kubernetes_WorkerNode2,................,250
+		
+		
+	- Package Manager - apt 
+	
+	- Monitoring Service - Prometheus & Grafana
+	
+	- Installed and executed as Pods 
+	
+	
+	- Helm - is a package Manager for Kubernetes 
+	
+	
+
+
+
+#########################
+Day - 37 | 5th Dec. 2026
+#########################
+
+
+	- Setup Prometheus Grafana on Kubernetes 
+	
+	
+		- Monitoring Service Architecture
+		- Monitoring Agents 
+		- Setup Monitoring using Helm for Kubernetes
+		
+		- *Dynatrace 
+		
+		
+---->
+
+	DevOps  -> Continuous Development ===> Continuous Monitoring 
+			-> IAC 
+			
+			
+			-> CI & CD 		==> Java Based Application 
+			
